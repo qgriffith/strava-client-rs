@@ -12,3 +12,4 @@ pub mod athlete;
 pub mod activities;
 pub mod clubs;
 pub mod gear;
+pub mod laps;

@@ -5,6 +5,7 @@
 use crate::api::helpers::fetch_strava_data;
 use crate::api::strava_v3;
 use crate::models::activities;
+use crate::models::laps;
 use log::{info, trace};
 use std::collections::HashMap;
 
@@ -72,4 +73,15 @@ pub fn get_activities_by_id(
 ) -> Result<activities::ActivityElement, Box<dyn std::error::Error>> {
     info!("Calling Activities by ID API\n");
     fetch_strava_data(format!("/activities/{}", activity_id), access_token)
+}
+
+/// Get activity laps by ID
+/// Arguments: access_token: &str, activity_id: &str
+/// Returns json object from Lap model
+pub fn get_activity_laps_by_id(
+    access_token: &str,
+    activity_id: &str,
+) -> Result<laps::LapCollection, Box<dyn std::error::Error>> {
+    info!("Calling Laps by activity ID API\n");
+    fetch_strava_data(format!("/activities/{}/laps", activity_id), access_token)
 }
